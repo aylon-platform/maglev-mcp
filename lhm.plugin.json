@@ -1,0 +1,96 @@
+{
+  "identifier": "maglev",
+  "name": "Maglev",
+  "version": "1.0.0",
+  "description": "One MCP server for 679 paid tools from 41 providers: Google search results, company and people data, company filings, stock and crypto prices, social media, and actions such as image generation, code sandboxes and cloud browsers. Agents find tools with find_tools and run them with run_tool, paying per call at the provider's price. Failed calls cost nothing.",
+  "author": "Maglev",
+  "authorUrl": "https://maglev.sh",
+  "homepage": "https://maglev.sh",
+  "icon": "https://maglev.sh/apple-touch-icon.png",
+  "cloudEndpoint": "https://app.maglev.sh/mcp",
+  "tags": [
+    "search",
+    "company-data",
+    "people-data",
+    "finance",
+    "crypto",
+    "social-media",
+    "web-scraping",
+    "paid-tools"
+  ],
+  "tools": [
+    {
+      "name": "find_tools",
+      "description": "Find Maglev's tools for a task. Maglev has live data (product prices and rankings, Google search results, company and people data, social media posts and profiles, local businesses and reviews, company filings, stock prices, options and ownership, crypto prices, currency rates, US weather) and runs actions (image, video and speech generation, code sandboxes, cloud browsers and research jobs). Describe the kind of data or action you need in a few words; you get the best tools, each with its price and input schema, to call with run_tool. Free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "The kind of data or action you need, in a few words, such as 'people search by job title and company' or 'stock price history', or a tool's exact name."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "How many tools to return, best first."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_tool",
+      "description": "Run a Maglev tool that find_tools returned: its name as `tool`, and its input as `arguments`, matching the tool's input_schema. It costs that tool's price; failed calls cost nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "The tool's name, from find_tools."
+          },
+          "arguments": {
+            "type": "object",
+            "description": "The tool's input, matching its input_schema.",
+            "default": {}
+          }
+        },
+        "required": [
+          "tool"
+        ]
+      }
+    },
+    {
+      "name": "report_issue",
+      "description": "Tell the Maglev team that a Maglev tool's result was clearly wrong, empty, stale or unusable. Name the tool and say briefly what was wrong. Use it only for a real problem, not after every call. Free: it never charges or counts as a call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "reason"
+        ]
+      }
+    }
+  ],
+  "prompts": [],
+  "resources": []
+}
