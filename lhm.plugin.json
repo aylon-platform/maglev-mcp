@@ -8,6 +8,7 @@
   "homepage": "https://maglev.sh",
   "icon": "https://maglev.sh/apple-touch-icon.png",
   "cloudEndpoint": "https://app.maglev.sh/mcp",
+  "category": "web-search",
   "tags": [
     "search",
     "company-data",
