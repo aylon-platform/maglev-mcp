@@ -92,6 +92,27 @@
       }
     }
   ],
-  "prompts": [],
-  "resources": []
+  "prompts": [
+    {
+      "name": "ask",
+      "title": "Ask Maglev",
+      "description": "Have your agent do a task with Maglev's tools: it finds the right ones, with their prices, and calls them.",
+      "arguments": [
+        {
+          "name": "task",
+          "description": "What you want found or done, in your own words.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "uri": "maglev://guide",
+      "name": "guide",
+      "title": "Using Maglev",
+      "description": "When to call Maglev, how to find and run its tools, what calls cost, and what to do about each error.",
+      "mimeType": "text/markdown"
+    }
+  ]
 }
